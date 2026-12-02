@@ -16,10 +16,12 @@ import api from "../lib/api";
 
 const CalorieEntry = ({ triggerClassName, setCalorieEntries }) => {
   const [entryValue, setEntryValue] = useState(1);
+  const [foodName, setFoodName] = useState("")
 
   const handleAddEntry = async () => {
     const res = await api.post("/calorie-entries", {
       calories: entryValue,
+      foodName,
     });
 
     if (res.status === 200) {
@@ -42,6 +44,13 @@ const CalorieEntry = ({ triggerClassName, setCalorieEntries }) => {
         <DialogHeader>
           <DialogTitle>Add Entry</DialogTitle>
         </DialogHeader>
+
+        <Input
+          type="text"
+          placeholder="Food Name"
+          className="text-center"
+          onChange={(e) => setFoodName(e.target.value)}
+        ></Input>
 
         <Input
           type="number"

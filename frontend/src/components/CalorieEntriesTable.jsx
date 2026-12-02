@@ -136,6 +136,7 @@ const CalorieEntriesTable = ({
             minute: "2-digit",
           })}
         </TableCell>
+        <TableCell className="text-center">{calorieEntry.foodName}</TableCell>
         <TableCell className="text-center">{calorieEntry.calories}</TableCell>
         <TableCell
           align="right"
@@ -154,6 +155,7 @@ const CalorieEntriesTable = ({
         <TableHeader>
           <TableRow>
             <TableHead className="text-center font-bold">Time</TableHead>
+            <TableHead className="text-center font-bold">Food Name</TableHead>
             <TableHead className="text-center font-bold">Calories</TableHead>
             <TableHead className="w-1"></TableHead>
           </TableRow>
@@ -164,6 +166,7 @@ const CalorieEntriesTable = ({
         <TableFooter>
           <TableRow>
             <TableCell className="text-center font-bold">Total</TableCell>
+            <TableCell></TableCell>
             <TableCell className="text-center">{consumedCalories}</TableCell>
             <TableCell></TableCell>
           </TableRow>

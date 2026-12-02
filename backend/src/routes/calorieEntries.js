@@ -16,7 +16,7 @@ router.get("/", async (req, res) => {
           $gte: startDate,
         },
       })
-      .select("calories createdAt");
+      .select("calories foodName createdAt");
     return res.status(200).json({ calorieEntries });
   } catch (error) {
     return res.status(401).json({ error: "Couldn't get calorie entries" });
@@ -26,11 +26,13 @@ router.get("/", async (req, res) => {
 router.post("/", async (req, res) => {
   const user = req.user;
   const calories = req.body.calories;
+  const foodName = req.body.foodName;
 
   try {
     const newCalorieEntry = new CalorieEntry({
       userId: user.uid,
       calories,
+      foodName,
     });
 
     await newCalorieEntry.save();
