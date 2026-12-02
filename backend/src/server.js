@@ -2,8 +2,7 @@ import express from "express";
 import apiRoutes from "./middleware/apiRoutes.js";
 import mongoose from "mongoose";
 import cors from "cors";
-import admin from "firebase-admin";
-import { initializeApp } from "firebase-admin/app";
+import { initializeApp, cert } from "firebase-admin/app";
 import "dotenv/config";
 import validateUser from "./middleware/validateUser.js";
 import path from "path";
@@ -17,7 +16,7 @@ const __dirname = path.dirname(__filename);
 const distPath = path.join(__dirname, "../..", "frontend", "dist");
 
 initializeApp({
-  credential: admin.credential.cert({
+  credential: cert({
     projectId: process.env.FIREBASE_SERVICE_PROJECT_ID,
     clientEmail: process.env.FIREBASE_SERVICE_CLIENT_EMAIL,
     privateKey: process.env.FIREBASE_SERVICE_PRIVATE_KEY,
